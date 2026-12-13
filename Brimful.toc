@@ -14,5 +14,8 @@ Tylesser.lua
 Locales.lua
 XPLocales.lua
 Host.lua
+Real.lua
 XPBar.lua
+Liquids.lua
+XPGallery.lua
 Options.lua

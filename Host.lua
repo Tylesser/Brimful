@@ -87,6 +87,49 @@ function X.StatusText()
   return L["Nothing to show now (highest level, no faction watched)."]
 end
 
+-- The liquids' gallery window (XPGallery.lua): a Tylesser panel with a title band and a close button, Escape,
+-- Alt-scaling (sizes in BrimfulDB.panelScale) and gamepad.
+X.GALLERY_NAME = "BrimfulGallery"
+
+function X.NewGalleryWindow(name, title)
+  local frame = CreateFrame("Frame", name, UIParent)
+  frame:SetFrameStrata("DIALOG")
+  frame:SetClampedToScreen(true)
+  frame:SetMovable(true)
+  frame:EnableMouse(true)
+  frame:RegisterForDrag("LeftButton")
+  frame:SetScript("OnDragStart", frame.StartMoving)
+  frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
+  frame:SetPoint("CENTER")
+  frame:SetSize(400, 300)
+  T.Stone(frame)
+  T.TitleBar(frame, title)
+  local close = T.CloseButton(frame)
+  close:SetPoint("TOPRIGHT", -9, -9)
+  close:SetScript("OnClick", function()
+    frame:Hide()
+  end)
+  table.insert(UISpecialFrames, name)
+  frame.contentTop = 46
+  local db = DB()
+  db.panelScale = type(db.panelScale) == "table" and db.panelScale or {}
+  T.Scalable(frame, "gallery", db.panelScale)
+  return frame
+end
+
+function X.GalleryText(parent, size, kind)
+  local text = parent:CreateFontString(nil, "OVERLAY")
+  if kind == "accent" then
+    T.Font(text, size, T.GOLD)
+  else
+    X.Font(text, size)
+    local color = kind == "bright" and { 1, 1, 1 } or T.MUTED
+    text:SetTextColor(color[1], color[2], color[3])
+  end
+  text:SetJustifyH("LEFT")
+  return text
+end
+
 local loader = CreateFrame("Frame")
 loader:RegisterEvent("PLAYER_LOGIN")
 loader:SetScript("OnEvent", function()

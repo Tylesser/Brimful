@@ -8,6 +8,10 @@ It is also a module of [Tylesser - Codex](https://tylesser.com/codex/) (Codex's 
 
 - **The liquid**: the fill springs to its new place and settles, its surface waves, bubbles rise and sparkles
   twinkle in it. A level up pours to the end of the bar, flashes and starts again.
+- **Realistic liquids** in a glass tube with a housing: Mana, Quicksilver, Molten Gold, Lava, Healing Draught,
+  Arcane Plasma, Fel Ooze, Starlight, Amber Honey, Frost Slush, Shadow Smoke, Hourglass Sand, Spirit and Standing
+  Colours. Each moves its own way (caustic light, bubbles, floating ice, specks in honey) and sloshes at its own pace.
+- **Show all liquids** (on the settings page, or `/brimful liquids`): every liquid filling side by side.
 - **Completed quests** wait as an orange striped part ahead of the fill (all of them, or only the tracked ones), so
   you see where turning them in takes you.
 - **Rested experience** shows as a pale band after that.

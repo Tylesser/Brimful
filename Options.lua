@@ -43,11 +43,15 @@ local function OpenChoice(button, list, current, pick)
   if MenuUtil and MenuUtil.CreateContextMenu then
     MenuUtil.CreateContextMenu(button, function(_, root)
       for _, item in ipairs(list) do
-        root:CreateRadio(item.name, function()
-          return item.key == current
-        end, function()
-          pick(item.key)
-        end)
+        if item.title then
+          root:CreateTitle(item.name)
+        else
+          root:CreateRadio(item.name, function()
+            return item.key == current
+          end, function()
+            pick(item.key)
+          end)
+        end
       end
     end)
     return
@@ -58,7 +62,11 @@ local function OpenChoice(button, list, current, pick)
       at = index
     end
   end
-  pick(list[at % #list + 1].key)
+  local nextItem = list[at % #list + 1]
+  if nextItem.title then
+    nextItem = list[(at + 1) % #list + 1]
+  end
+  pick(nextItem.key)
 end
 
 local function Refresh()
@@ -169,6 +177,18 @@ local function Build()
     end)
     view.checks[#view.checks + 1] = check
   end
+  local gallery = T.Button(content, 170, 24, L["Show all liquids"])
+  gallery:SetPoint("TOPLEFT", top, "TOPLEFT", COLUMN, -2 - #CHECKS * 28 - 10)
+  gallery:SetScript("OnClick", function()
+    X.Gallery()
+  end)
+  gallery:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:SetText(L["A window with every liquid filling side by side."], 1, 1, 1, 1, true)
+    GameTooltip:Show()
+  end)
+  gallery:SetScript("OnLeave", GameTooltip_Hide)
+  view.gallery = gallery
   Refresh()
 end
 
@@ -203,6 +223,8 @@ SlashCmdList.TYLESSERBRIMFUL = function(msg)
   local command = strtrim(msg or ""):lower()
   if command == "" or command == "options" then
     ns.OpenOptions()
+  elseif command == "liquids" or command == "looks" or command == "gallery" then
+    X.Gallery()
   elseif command == "feedback" then
     T.ShowFeedback()
   elseif command == "status" then
@@ -210,6 +232,6 @@ SlashCmdList.TYLESSERBRIMFUL = function(msg)
   elseif command == "reset" then
     X.ResetPosition()
   else
-    X.Say(L["/brimful opens the options. /brimful reset, status, feedback."])
+    X.Say(L["/brimful opens the options. /brimful liquids, reset, status, feedback."])
   end
 end
