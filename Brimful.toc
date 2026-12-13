@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: Tylesser - Brimful
+## Notes: A liquid experience bar: completed quests and rested experience ahead of the fill, level-up pours, reputation in its standing's colour and this session's numbers. For WoW Forever.
+## Author: Tylesser
+## Version: @project-version@
+## SavedVariables: BrimfulDB, TylesserTheme
+## IconTexture: Interface\AddOns\Brimful\Media\Icon
+## X-License: MIT
+## X-Website: https://tylesser.com/brimful/
+
+Tylesser.lua
+Locales.lua
+XPLocales.lua
+Host.lua
+XPBar.lua
+Options.lua
