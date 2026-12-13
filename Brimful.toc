@@ -6,6 +6,8 @@
 ## SavedVariables: BrimfulDB, TylesserTheme
 ## IconTexture: Interface\AddOns\Brimful\Media\Icon
 ## X-License: MIT
+## X-Curse-Project-ID: 1871301
+## X-Wago-ID: x61xLQN1
 ## X-Website: https://tylesser.com/brimful/
 
 Tylesser.lua

@@ -20,3 +20,5 @@ module an addon of its own; the name was Claude's pick, the user's "go with your
 - Icon: `branding/source/icons.js` (the Raid Ready script with a tile of its own: a round flask brimful of glowing
   violet liquid). Made like Spellweave's (stand-in renderer, Edge screenshot, Pillow) on 2026-12-13.
 - Tests: `node run.js bf_test.lua E:/Games/Wow/Addons/Brimful` (this addon) and `codex_bars_test.lua` (the feature).
+- Published 2026-12-13 (the user's "lets deploy all. you can create projects"): GitHub Tylesser/Brimful (public), CurseForge 1871301
+  (awaits moderator approval at first), Wago x61xLQN1 (slug tylesser-brimful). 1.0.0 the same day.

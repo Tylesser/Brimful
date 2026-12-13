@@ -602,6 +602,11 @@ local function Build()
   fill:SetPoint("BOTTOMLEFT", holder, "BOTTOMLEFT", 0, 0)
   fill:SetWidth(1)
   fill:SetClipsChildren(true)
+  if fill.SetIgnoreParentAlpha then
+    -- (a frame that clips its children can be drawn without its parent's alpha: the liquid stayed on screen when
+    -- the bar faded or hid, the user's screenshot 2026-12-13. It takes the bar's alpha itself: BarAlpha.)
+    fill:SetIgnoreParentAlpha(true)
+  end
   parts.fill = fill
   parts.body = Tex(fill, "ARTWORK", 0)
   parts.body:SetPoint("TOPLEFT", fill, "TOPLEFT", 0, -3)
@@ -671,6 +676,17 @@ end
 
 -- Drawing --------------------------------------------------------------------------------------------------------
 
+-- The bar's alpha, also on the liquid's clipping frame (see Build); hidden at 0 so nothing of it can show.
+local function BarAlpha(a)
+  holder:SetAlpha(a)
+  local fill = parts.fill
+  if fill then
+    fill:SetAlpha(a)
+    fill:SetShown(a > 0.005)
+  end
+end
+X.BarAlpha = BarAlpha
+
 local function Paint(colors)
   st.colors = colors
   Gradient(parts.body, "VERTICAL", colors[1], colors[2])
@@ -722,7 +738,7 @@ function X.Update(quiet)
   local data = X.Read()
   st.data = data
   if not data.kind then
-    holder:SetAlpha(st.editing and 1 or 0)
+    BarAlpha(st.editing and 1 or 0)
     holder:EnableMouse(false)
     st.hidden, st.mouse = true, false
     return
@@ -730,7 +746,7 @@ function X.Update(quiet)
   if st.hidden then
     st.hidden, st.mouse = false, true
     holder:EnableMouse(true)
-    holder:SetAlpha(1)
+    BarAlpha(1)
   end
   local frac = math.max(0, math.min(1, data.frac or 0))
   local changed = st.kind ~= data.kind or st.stage ~= data.stage or st.lastFrac == nil
@@ -921,12 +937,12 @@ local function Step(now, dt)
   end
   -- while nothing changes: stay, fade or hide (and hide in fights)
   if st.editing then
-    holder:SetAlpha(1)
+    BarAlpha(1)
   elseif not st.hidden then
     local want = X.WantedAlpha(now, flashing or gaining)
     local a = holder:GetAlpha() or 1
     a = math.abs(want - a) < 0.01 and want or a + (want - a) * math.min(1, dt * 4)
-    holder:SetAlpha(a)
+    BarAlpha(a)
     local mouse = a > 0.05 -- (a hidden bar lets clicks through to the world; pointing at its place still shows it)
     if st.mouse ~= mouse then
       st.mouse = mouse
@@ -1175,7 +1191,7 @@ local function ShowMover()
     BuildMover()
   end
   st.editing = true
-  holder:SetAlpha(1)
+  BarAlpha(1)
   mover:Show()
 end
 
