@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Since the game's update of 20 November it can leave out your realm's name. The place of the bar kept in an Edit Mode layout of one character no longer goes back to its default when that changes.
+
 ## 1.1.0
 
 - **Realistic liquids** (fourteen new looks for the bar, in a glass tube with a housing of brass, iron, silver, stone or wood): Mana with moving caustic light, Quicksilver, Molten Gold, Lava, Healing Draught (fizzing), Arcane Plasma, Fel Ooze, Starlight, Amber Honey (slow, with specks), Frost Slush (floating ice, frosted glass), Shadow Smoke, Hourglass Sand, Spirit and Standing Colours (your reputation standing's colour). Each sloshes at its own pace: honey and lava ooze, quicksilver bounces.
